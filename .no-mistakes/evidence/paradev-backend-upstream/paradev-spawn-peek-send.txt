@@ -1,0 +1,100 @@
+# Real firstmate scripts at d99f4378, disposable lab home, backend=paradev.
+# 'superset' is a local emulator backed by real git worktrees and real shells in a private tmux.
+# 'treehouse' on PATH is a tripwire that logs and fails if called.
+
+## task record written by fm-spawn.sh pdlive1 <project> '<launch cmd>' --mode local-only --yolo off --backend paradev
+window=fm-pdlive1
+endpoint_task_id=pdlive1
+worktree=/tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1
+project=/private/tmp/fmpd.mDB9V8/home/projects/demo
+harness=echo
+kind=ship
+mode=local-only
+yolo=off
+branch=fm/pdlive1
+tasktmp=/tmp/fm-pdlive1
+model=default
+effort=default
+spawn_gen=s1797513766.83255.26782
+backend=paradev
+paradev_workspace_id=ws-fm-pdlive1
+terminal=ws-fm-pdlive1:term-ws-fm-pdlive1
+paradev_project_id=proj-1
+
+## the workspace is a real git worktree on the task branch
+$ git -C /private/tmp/fmpd.mDB9V8/home/projects/demo worktree list
+/private/tmp/fmpd.mDB9V8/home/projects/demo 1ba70ee [main]
+/private/tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1  1ba70ee [fm/pdlive1]
+[exit 0]
+
+$ /tmp/fmpd.mDB9V8/fm fm-peek.sh pdlive1
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+paradev$ cd -- '/tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1'
+paradev$ export GOTMPDIR=/tmp/fm-pdlive1/gotmp
+paradev$ export COMPACT_ADVISER_DISABLE=1
+paradev$ export FM_TASK_ID=pdlive1
+paradev$ export FM_HOME='/private/tmp/fmpd.mDB9V8/home'
+paradev$ . '/tmp/fm-pdlive1+ccee20faf1fe697c112f8c5b702da0e12f29b95ca0f1069ad537844f5e70d94b/launch.s1797513766.83255.26782.sh'
+worker alive in /tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1 on fm/pdlive1
+paradev$
+paradev$[exit 0]
+
+$ /tmp/fmpd.mDB9V8/fm fm-send.sh fm-pdlive1 --key C-c
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmpd.mDB9V8/home
+[exit 0]
+
+$ fm_backend_* dispatch for backend=paradev target=ws-fm-pdlive1:term-ws-fm-pdlive1 (send a line, busy_state, target_exists)
+busy_state=unknown
+target-exists
+
+$ /tmp/fmpd.mDB9V8/fm fm-peek.sh pdlive1
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+paradev$ cd -- '/tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1'
+paradev$ export GOTMPDIR=/tmp/fm-pdlive1/gotmp
+paradev$ export COMPACT_ADVISER_DISABLE=1
+paradev$ export FM_TASK_ID=pdlive1
+paradev$ export FM_HOME='/private/tmp/fmpd.mDB9V8/home'
+paradev$ . '/tmp/fm-pdlive1+ccee20faf1fe697c112f8c5b702da0e12f29b95ca0f1069ad537844f5e70d94b/launch.s1797513766.83255.26782.sh'
+worker alive in /tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1 on fm/pdlive1
+paradev$
+paradev$
+paradev$ echo typed-through-paradev-adapter; pwd
+typed-through-paradev-adapter
+/tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1
+paradev$[exit 0]
+
+## superset calls made by spawn/peek/send
+superset projects list --local --json
+superset projects list --local --json
+superset workspaces create --local --project proj-1 --name fm-pdlive1 --branch fm/pdlive1 --skip-branch-prefix --tag firstmate --json
+superset workspaces get ws-fm-pdlive1 --local --json
+superset terminals create --local --workspace ws-fm-pdlive1 --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --text=cd -- '/tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1' --json
+superset terminals list --local --workspace ws-fm-pdlive1 --json
+superset terminals read --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --max-lines 1 --json
+superset terminals read --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --max-lines 40 --json
+superset agents explain --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --text=export GOTMPDIR=/tmp/fm-pdlive1/gotmp --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --text=export COMPACT_ADVISER_DISABLE=1 --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --text=export FM_TASK_ID=pdlive1 --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --text=export FM_HOME='/private/tmp/fmpd.mDB9V8/home' --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --text=. '/tmp/fm-pdlive1+ccee20faf1fe697c112f8c5b702da0e12f29b95ca0f1069ad537844f5e70d94b/launch.s1797513766.83255.26782.sh' --no-submit --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --keys enter --json
+superset terminals read --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --max-lines 40 --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --keys ctrl+c --json
+superset terminals read --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --max-lines 40 --json
+superset terminals read --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --max-lines 40 --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --keys ctrl+c --json
+superset terminals send --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --text=echo typed-through-paradev-adapter; pwd --json
+superset agents explain --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --json
+superset terminals list --local --workspace ws-fm-pdlive1 --json
+superset terminals read --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --max-lines 40 --json
+
+## treehouse calls during spawn/peek/send
+(none)

@@ -1,0 +1,56 @@
+# Real bin/fm-teardown.sh at d99f4378 against the Paradev task spawned in the lab home (local superset emulator).
+## 1. uncommitted work in the workspace - must refuse, nothing closed or archived
+$ fm-teardown.sh pdlive1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmpd.mDB9V8/home
+REFUSED: local-only worktree /tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1 has work not yet merged into main and not on any remote.
+uncommitted changes present (untracked-only leftovers)
+untracked paths (up to 10):
+  scratch.txt
+Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+[exit 1]
+  -> worktree folder: present | task record: present | close calls: 0 | archive calls: 0
+
+## 2. committed but not landed on main - must refuse
+$ fm-teardown.sh pdlive1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmpd.mDB9V8/home
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: 1097s ago, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REFUSED: local-only worktree /tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1 has work not yet merged into main and not on any remote.
+commits not yet on main:
+697dfcf task work
+Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+[exit 1]
+  -> worktree folder: present | task record: present | close calls: 0 | archive calls: 0
+
+## 3. landed, but the workspace id now resolves to a different worktree holding someone else's work - must refuse
+$ fm-teardown.sh pdlive1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmpd.mDB9V8/home
+WARNING: watcher still down (same stale episode; last beat: 1099s ago, grace 300s) - full banner already printed this episode.
+REFUSED: Paradev worktree id ws-fm-pdlive1 resolves to /private/tmp/fmpd.mDB9V8/sup/ws/other, not inspected worktree /private/tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1.
+Cannot verify dirty or unlanded work for the worktree Paradev would remove; preserving metadata.
+[exit 1]
+  -> worktree folder: present | task record: present | close calls: 0 | archive calls: 0
+
+  other worktree file still reads: theirs
+
+## 4. landed and id/path match - must close the recorded terminal, archive the recorded workspace, retire the record
+$ fm-teardown.sh pdlive1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmpd.mDB9V8/home
+WARNING: watcher still down (same stale episode; last beat: 1577s ago, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for pdlive1: 8322 84075
+teardown: force-killing leaked worktree process(es) for pdlive1: 84075
+teardown pdlive1 complete (window ws-fm-pdlive1:term-ws-fm-pdlive1, worktree /tmp/fmpd.mDB9V8/sup/ws/fm-pdlive1)
+Backlog: pdlive1 just finished (this home keeps no markdown backlog at /private/tmp/fmpd.mDB9V8/home/data/backlog.md). Update /private/tmp/fmpd.mDB9V8/home/data/backlog.md - move pdlive1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit 0]
+  -> worktree folder: gone | task record: gone | close calls: 1 | archive calls: 1
+
+## close/archive calls made to superset
+superset terminals close --local --workspace ws-fm-pdlive1 --terminal term-ws-fm-pdlive1 --json
+superset workspaces archive ws-fm-pdlive1 --local --json
+## treehouse calls over the whole lifecycle
+(none)

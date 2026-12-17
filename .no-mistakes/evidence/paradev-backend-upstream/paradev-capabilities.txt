@@ -1,0 +1,16 @@
+# fm_backend_capability paradev <cap> from bin/fm-backend.sh at d99f4378
+visible-capture    no  [exit 0]
+push               no  [exit 0]
+keys               Escape Enter C-c C-u  [exit 0]
+state-verified     no  [exit 0]
+exit               yes  [exit 0]
+relaunch           no  [exit 0]
+secondmate         no  [exit 0]
+remote-secondmate  no  [exit 0]
+supervisor         no  [exit 0]
+required-tools     superset jq  [exit 0]
+bogus-cap          error: unknown backend capability 'bogus-cap' (asked of backend 'paradev')
+  [exit 1]
+orca owns its worktree (no Treehouse pool)
+paradev owns its worktree (no Treehouse pool)
+tmux uses Treehouse
